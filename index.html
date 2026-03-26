@@ -7,21 +7,15 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
         :root {
-            --bg: #fafafa;
-            --surface: #ffffff;
-            --text: #1d1d1f;
-            --text-secondary: #86868b;
-            --accent: #0071e3;
-            --border: #e5e5e7;
-            --card-hover: #f5f5f7;
-            --radius: 16px;
+            --bg: #fafafa; --surface: #ffffff; --text: #1d1d1f;
+            --text-secondary: #86868b; --accent: #0071e3;
+            --border: #e5e5e7; --card-hover: #f5f5f7; --radius: 16px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg); color: var(--text);
-            line-height: 1.7; font-weight: 300;
-            -webkit-font-smoothing: antialiased;
+            line-height: 1.7; font-weight: 300; -webkit-font-smoothing: antialiased;
         }
         nav {
             position: fixed; top: 0; width: 100%; z-index: 100;
@@ -30,100 +24,44 @@
             border-bottom: 1px solid var(--border);
         }
         .nav-inner {
-            max-width: 980px; margin: 0 auto;
-            padding: 0 2rem; height: 52px;
+            max-width: 980px; margin: 0 auto; padding: 0 2rem; height: 52px;
             display: flex; align-items: center; justify-content: space-between;
         }
-        .nav-logo {
-            font-weight: 500; font-size: 0.95rem; color: var(--text);
-            text-decoration: none; letter-spacing: -0.02em;
-        }
+        .nav-logo { font-weight: 500; font-size: 0.95rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
         .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a {
-            font-size: 0.8rem; color: var(--text-secondary);
-            text-decoration: none; transition: color 0.2s; letter-spacing: 0.02em;
-        }
+        .nav-links a { font-size: 0.8rem; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; letter-spacing: 0.02em; }
         .nav-links a:hover { color: var(--text); }
         .nav-links a.active { color: var(--text); font-weight: 400; }
-        .hero {
-            padding: 10rem 2rem 5rem;
-            text-align: center; max-width: 680px; margin: 0 auto;
-        }
-        .hero-label {
-            font-size: 0.75rem; color: var(--text-secondary);
-            text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1.5rem;
-        }
-        .hero h1 {
-            font-size: 2.8rem; font-weight: 600;
-            letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1.2rem;
-        }
-        .hero p {
-            font-size: 1.1rem; color: var(--text-secondary);
-            font-weight: 300; max-width: 480px; margin: 0 auto;
-        }
+        .hero { padding: 10rem 2rem 5rem; text-align: center; max-width: 680px; margin: 0 auto; }
+        .hero-label { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1.5rem; }
+        .hero h1 { font-size: 2.8rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 1.2rem; }
+        .hero p { font-size: 1.1rem; color: var(--text-secondary); font-weight: 300; max-width: 480px; margin: 0 auto; }
         .section { max-width: 980px; margin: 0 auto; padding: 4rem 2rem; }
-        .section-header {
-            margin-bottom: 2.5rem; padding-bottom: 1rem;
-            border-bottom: 1px solid var(--border);
-        }
+        .section-header { margin-bottom: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
         .section-header h2 { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; }
         .section-header p { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.4rem; }
-        .diary-entry {
-            background: var(--surface); padding: 2rem 2.5rem;
-            border-radius: var(--radius); border: 1px solid var(--border);
-            margin-bottom: 1rem; transition: all 0.2s;
-        }
+        .diary-entry { background: var(--surface); padding: 2rem 2.5rem; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 1rem; transition: all 0.2s; }
         .diary-entry:hover { border-color: #d2d2d7; }
-        .diary-date {
-            font-family: 'DM Mono', monospace;
-            font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 0.8rem;
-        }
+        .diary-date { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 0.8rem; }
         .diary-title { font-size: 1.15rem; font-weight: 500; margin-bottom: 0.6rem; }
         .diary-body { font-size: 0.9rem; color: #444; line-height: 1.8; }
-        .diary-tag {
-            display: inline-block; font-size: 0.65rem; color: var(--accent);
-            background: #f0f5ff; padding: 2px 10px; border-radius: 20px; margin-top: 1rem;
-        }
-        .card-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;
-        }
-        .card {
-            background: var(--surface); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 1.8rem 2rem;
-            transition: all 0.25s; cursor: default;
-        }
-        .card:hover {
-            border-color: #d2d2d7; transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
-        }
+        .diary-tag { display: inline-block; font-size: 0.65rem; color: var(--accent); background: #f0f5ff; padding: 2px 10px; border-radius: 20px; margin-top: 1rem; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+        .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem 2rem; transition: all 0.25s; cursor: default; }
+        .card:hover { border-color: #d2d2d7; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
         .card-emoji { font-size: 2rem; margin-bottom: 1rem; display: block; }
         .card-title { font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem; }
         .card-sub { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
-        .card-meta {
-            font-family: 'DM Mono', monospace; font-size: 0.65rem;
-            color: var(--text-secondary); margin-top: 1rem;
-            padding-top: 0.8rem; border-top: 1px solid var(--border);
-        }
+        .card-meta { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--text-secondary); margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--border); }
         .book-entry { display: flex; gap: 1.5rem; align-items: flex-start; }
-        .book-cover {
-            width: 48px; height: 68px; flex-shrink: 0; border-radius: 4px;
-            display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
-        }
+        .book-cover { width: 48px; height: 68px; flex-shrink: 0; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
         .book-info { flex: 1; }
         .book-rating { font-size: 0.7rem; color: #f5a623; letter-spacing: 2px; margin-top: 0.5rem; }
-        .place-tag {
-            display: inline-block; font-size: 0.6rem;
-            padding: 2px 8px; border-radius: 10px; margin-top: 0.6rem;
-        }
+        .place-tag { display: inline-block; font-size: 0.6rem; padding: 2px 8px; border-radius: 10px; margin-top: 0.6rem; }
         .tag-cafe { background: #f0ebe4; color: #8b7355; }
         .tag-food { background: #fef0e6; color: #c06020; }
         .tag-travel { background: #e8f4f0; color: #2a7d6a; }
-        footer {
-            text-align: center; padding: 3rem 2rem 4rem;
-            font-size: 0.7rem; color: var(--text-secondary);
-            border-top: 1px solid var(--border);
-            max-width: 980px; margin: 4rem auto 0;
-        }
+        footer { text-align: center; padding: 3rem 2rem 4rem; font-size: 0.7rem; color: var(--text-secondary); border-top: 1px solid var(--border); max-width: 980px; margin: 4rem auto 0; }
         footer a { color: var(--text-secondary); text-decoration: none; }
         footer a:hover { color: var(--text); }
         @media (max-width: 600px) {
@@ -135,10 +73,7 @@
             .card-grid { grid-template-columns: 1fr; }
             .diary-entry { padding: 1.5rem; }
         }
-        .fade-in {
-            opacity: 0; transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
     </style>
 </head>
@@ -186,43 +121,55 @@
 <section class="section" id="books">
     <div class="section-header fade-in">
         <h2>독서</h2>
-        <p>읽은 책과 남겨둔 생각</p>
+        <p>요즘 읽고 있는 것들</p>
     </div>
     <div class="card-grid">
         <div class="card fade-in">
             <div class="book-entry">
-                <div class="book-cover" style="background:#f0ebe4;">📖</div>
+                <div class="book-cover" style="background:#f0ebe4;">🏙️</div>
                 <div class="book-info">
-                    <div class="card-title">미디어의 이해</div>
-                    <div class="card-sub">마셜 맥루한</div>
+                    <div class="card-title">도쿄 토크</div>
+                    <div class="card-sub">구마 겐고</div>
                     <div class="book-rating">★★★★★</div>
                 </div>
             </div>
-            <div class="card-sub" style="margin-top:1rem;">미디어는 메시지다. 내가 만드는 콘텐츠의 형식 자체가 이미 메시지라는 것. 매체를 선택하는 일이 곧 메시지를 설계하는 일이라는 걸 다시 생각하게 됐다.</div>
-            <div class="card-meta">2026. 03</div>
+            <div class="card-sub" style="margin-top:1rem;">건축가의 시선으로 본 도쿄라는 도시. 공간이 어떻게 사람의 감정과 행동을 바꾸는지를 이야기한다. 마케터로서 공간 경험을 설계하는 일에 대해 많이 생각하게 되는 책.</div>
+            <div class="card-meta">2026. 03 · 읽는 중</div>
         </div>
         <div class="card fade-in">
             <div class="book-entry">
-                <div class="book-cover" style="background:#e8f0f8;">📘</div>
+                <div class="book-cover" style="background:#e2e2e8;">📰</div>
                 <div class="book-info">
-                    <div class="card-title">나는 매일 쓰기로 했다</div>
-                    <div class="card-sub">김선영</div>
+                    <div class="card-title">Harvard Business Review</div>
+                    <div class="card-sub">2026년 3-4월호</div>
                     <div class="book-rating">★★★★☆</div>
                 </div>
             </div>
-            <div class="card-sub" style="margin-top:1rem;">잘 쓰려는 강박을 내려놓으라는 이야기. 완벽하지 않아도 기록을 시작하자. 이 홈페이지를 만든 이유와도 맞닿아 있다.</div>
+            <div class="card-sub" style="margin-top:1rem;">매달 한 권씩 읽고 있는 HBR. 이번 호에서는 AI 시대의 조직 변화와 리더십에 대한 아티클이 인상적이었다. 마케팅 부서의 역할이 어떻게 달라질지 생각하게 된다.</div>
+            <div class="card-meta">2026. 03 · 읽는 중</div>
+        </div>
+        <div class="card fade-in">
+            <div class="book-entry">
+                <div class="book-cover" style="background:#e8f0e8;">💰</div>
+                <div class="book-info">
+                    <div class="card-title">돈의 방정식</div>
+                    <div class="card-sub">모건 하우절</div>
+                    <div class="book-rating">★★★★☆</div>
+                </div>
+            </div>
+            <div class="card-sub" style="margin-top:1rem;">돈에 대한 심리학. 사람마다 돈을 대하는 태도가 다른 이유를 설명한다. 투자보다 중요한 건 자기 자신의 돈에 대한 서사를 이해하는 것이라는 메시지가 남았다.</div>
             <div class="card-meta">2026. 02</div>
         </div>
         <div class="card fade-in">
             <div class="book-entry">
-                <div class="book-cover" style="background:#f8f0e8;">📙</div>
+                <div class="book-cover" style="background:#f0e8f4;">🤖</div>
                 <div class="book-info">
-                    <div class="card-title">건축, 모든 것을 담는 그릇</div>
-                    <div class="card-sub">승효상</div>
-                    <div class="book-rating">★★★★☆</div>
+                    <div class="card-title">마침내 특이점이 시작된다</div>
+                    <div class="card-sub">레이 커즈와일</div>
+                    <div class="book-rating">★★★★★</div>
                 </div>
             </div>
-            <div class="card-sub" style="margin-top:1rem;">건축을 비움의 미학으로 설명하는 관점이 신선했다. 공간이 사람의 행동을 바꾼다는 이야기. 마케팅도 결국 경험을 설계하는 일이라는 점에서 건축과 닮아있다.</div>
+            <div class="card-sub" style="margin-top:1rem;">AI가 인간 지능을 넘어서는 특이점에 대한 예측과 전망. 기술 낙관주의가 강하지만, 그 안에서 마케터가 준비해야 할 것들이 보인다. 미래를 상상하는 책.</div>
             <div class="card-meta">2026. 01</div>
         </div>
     </div>
